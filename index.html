@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cupid | LGBTQ+ Dating, Make Friends &amp; Meet New People</title>
+<meta name="description" content="Cupid — dating for the LGBTQ+ community. Swipe, match and meet your people. It starts with a spark.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23FE3C72'/%3E%3Cstop offset='1' stop-color='%23FF655B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 2c-1.2 4.6-5.4 7-6.8 11.4-1 3.1-.4 6.4 1.5 8.9C8.9 24 7.6 26 7.6 26c2.6-.6 4.4-1.9 5.6-3.2-.4 2.3.2 4.6 1.7 6.2h3.4c-1.3-1.7-1.8-3.8-1.3-5.9 1 1.1 2.5 1.9 4.3 2.2 0 0-1.5-2.2-1.6-3.9 2-2.3 3-5.4 2.4-8.6C21.6 8.2 18.1 5.6 16 2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400;1,600&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="#" aria-label="Cupid home">
+      <svg class="flame" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="flameGrad" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#FE3C72"/><stop offset="1" stop-color="#FF655B"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#flameGrad)" d="M16 2c-1.2 4.6-5.4 7-6.8 11.4-1 3.1-.4 6.4 1.5 8.9C8.9 24 7.6 26 7.6 26c2.6-.6 4.4-1.9 5.6-3.2-.4 2.3.2 4.6 1.7 6.2h3.4c-1.3-1.7-1.8-3.8-1.3-5.9 1 1.1 2.5 1.9 4.3 2.2 0 0-1.5-2.2-1.6-3.9 2-2.3 3-5.4 2.4-8.6C21.6 8.2 18.1 5.6 16 2z"/>
+      </svg>
+      <span class="wordmark">Cupid</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#product">Product</a>
+      <a href="#subscriptions">Subscriptions</a>
+      <a href="#safety">Safety</a>
+      <a href="#support">Support</a>
+      <a href="#download">Download</a>
+      <a href="#giftcards">Gift Cards</a>
+      <a href="#events">Events</a>
+      <div class="lang-drop">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          Language
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <a href="#" class="active">English</a>
+          <a href="#">Español</a>
+          <a href="#">Français</a>
+          <a href="#">Deutsch</a>
+          <a href="#">Português</a>
+          <a href="#">日本語</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn btn-ghost login-open">Log in</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="rainbow-bar" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="images/hero.jpg" alt="" aria-hidden="true">
+    <div class="hero-scrim"></div>
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hearts" aria-hidden="true">
+      <span class="h h1">♥</span><span class="h h2">♥</span><span class="h h3">♥</span>
+      <span class="h h4">♥</span><span class="h h5">♥</span><span class="h h6">♥</span>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-pill"><span class="pill-dot"></span> Made with pride, for the whole community</p>
+    <h1 class="hero-title">
+      <span class="line">It starts</span>
+      <span class="line">with a <em>spark.</em><sup>™</sup></span>
+    </h1>
+    <div class="hero-cta">
+      <a class="btn btn-outline btn-lg" href="#download">Get the app</a>
+      <button class="btn btn-grad btn-lg signup-open">Create account</button>
+    </div>
+    <p class="hero-sub">Whoever you're into — someone on Cupid gives you butterflies.<br><a href="#product" class="find-out">Find out who <span class="arrow-bounce">↓</span></a></p>
+  </div>
+
+  <div class="hero-cards" aria-hidden="true">
+    <div class="mini-card mc-1"><img src="images/card1.jpg" alt=""><div class="mini-tag">Rae, 26 · she/her</div></div>
+    <div class="mini-card mc-2"><img src="images/card2.jpg" alt=""><div class="mini-tag">Theo, 29 · he/him</div></div>
+    <div class="mini-card mc-3"><img src="images/card3.jpg" alt=""><div class="mini-tag">Sage, 24 · they/them</div></div>
+  </div>
+</section>
+
+<!-- ============ WHAT'S NEW ============ -->
+<section class="changed" id="product">
+  <h2 class="section-title reveal">A lot has changed<br>since your last swipe.</h2>
+  <div class="change-grid">
+    <article class="change-card reveal">
+      <div class="change-art art-date"><span class="art-emoji">🏳️‍🌈</span></div>
+      <h3>Pride Mode</h3>
+      <p class="tag">Every flag welcome</p>
+      <p class="desc">Put your pronouns, identity and flags right on your profile. Show up as all of you, always.</p>
+      <a class="learn" href="#pride">Learn more <span>→</span></a>
+    </article>
+    <article class="change-card reveal">
+      <div class="change-art art-astro"><span class="art-emoji">🥂</span></div>
+      <h3>Wingmate</h3>
+      <p class="tag">With your bestie &gt; alone</p>
+      <p class="desc">Bring your person, let them bring theirs. First dates hit different as a foursome.</p>
+      <a class="learn" href="#wingmate">Learn more <span>→</span></a>
+    </article>
+    <article class="change-card reveal">
+      <div class="change-art art-music"><span class="art-emoji">🎉</span></div>
+      <h3>Community Nights</h3>
+      <p class="tag">Your scene, IRL</p>
+      <p class="desc">Mixers, pride nights and queer events near you. Find your people off the app, too.</p>
+      <a class="learn" href="#community">Learn more <span>→</span></a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="quote">
+  <blockquote class="reveal">
+    The best things that ever happened to you<br>
+    started with <em>“why not.”</em>
+  </blockquote>
+  <p class="quote-sub reveal">More to connect on. More to explore. More kinds of love than you could even expect.</p>
+  <p class="quote-sign reveal">– Welcome to Cupid</p>
+</section>
+
+<!-- ============ SWIPE DEMO ============ -->
+<section class="swipe-section" id="swipe">
+  <div class="swipe-copy reveal">
+    <p class="eyebrow">The original swipe</p>
+    <h2 class="section-title">Go on,<br>make the first move.</h2>
+    <p class="lead">Drag the card. Tap a button. Right for yes, left for no — it really is that simple. This is where every great story begins.</p>
+    <ul class="swipe-legend">
+      <li><span class="dot dot-nope">✕</span> Swipe left to pass</li>
+      <li><span class="dot dot-super">★</span> Swipe up to super like</li>
+      <li><span class="dot dot-like">♥</span> Swipe right to like</li>
+    </ul>
+  </div>
+
+  <div class="swipe-stage reveal">
+    <div class="deck" id="deck">
+      <article class="swipe-card" data-name="Kai" data-pronouns="he/him">
+        <img src="images/card4.jpg" alt="Kai, 28">
+        <div class="card-info">
+          <h3>Kai, 28 <span class="verified" title="Verified">✔</span></h3>
+          <p class="pronouns">he/him · Gay · 🏳️‍🌈</p>
+          <p class="meta">Marine biologist · 8 miles away</p>
+          <p class="bio">Beach mornings, dog dad, terrible at texting 🐕</p>
+        </div>
+        <div class="stamp stamp-like">LIKE</div>
+        <div class="stamp stamp-nope">NOPE</div>
+        <div class="stamp stamp-super">SUPER<br>LIKE</div>
+      </article>
+      <article class="swipe-card" data-name="Sage" data-pronouns="they/them">
+        <img src="images/card3.jpg" alt="Sage, 24">
+        <div class="card-info">
+          <h3>Sage, 24 <span class="verified" title="Verified">✔</span></h3>
+          <p class="pronouns">they/them · Queer · 🏳️‍⚧️</p>
+          <p class="meta">Music journalist · 2 miles away</p>
+          <p class="bio">Front row at every show. Make me a playlist 🎧</p>
+        </div>
+        <div class="stamp stamp-like">LIKE</div>
+        <div class="stamp stamp-nope">NOPE</div>
+        <div class="stamp stamp-super">SUPER<br>LIKE</div>
+      </article>
+      <article class="swipe-card" data-name="Theo" data-pronouns="he/him">
+        <img src="images/card2.jpg" alt="Theo, 29">
+        <div class="card-info">
+          <h3>Theo, 29 <span class="verified" title="Verified">✔</span></h3>
+          <p class="pronouns">he/him · Gay · 🏳️‍🌈</p>
+          <p class="meta">Product designer · 5 miles away</p>
+          <p class="bio">Coffee snob. Amateur chef. Ask me about my pasta 🍝</p>
+        </div>
+        <div class="stamp stamp-like">LIKE</div>
+        <div class="stamp stamp-nope">NOPE</div>
+        <div class="stamp stamp-super">SUPER<br>LIKE</div>
+      </article>
+      <article class="swipe-card" data-name="Rae" data-pronouns="she/her">
+        <img src="images/card1.jpg" alt="Rae, 26">
+        <div class="card-info">
+          <h3>Rae, 26 <span class="verified" title="Verified">✔</span></h3>
+          <p class="pronouns">she/her · Lesbian · 🏳️‍🌈</p>
+          <p class="meta">Photographer · 3 miles away</p>
+          <p class="bio">Sunset chaser. Will absolutely steal your hoodie 🌅</p>
+        </div>
+        <div class="stamp stamp-like">LIKE</div>
+        <div class="stamp stamp-nope">NOPE</div>
+        <div class="stamp stamp-super">SUPER<br>LIKE</div>
+      </article>
+    </div>
+
+    <div class="deck-actions">
+      <button class="act act-rewind" id="btnRewind" aria-label="Rewind"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+      <button class="act act-nope" id="btnNope" aria-label="Nope"><svg viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg></button>
+      <button class="act act-super" id="btnSuper" aria-label="Super like"><svg viewBox="0 0 24 24"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></button>
+      <button class="act act-like" id="btnLike" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M12 21S3 14.7 3 8.9C3 5.7 5.5 3.5 8.1 3.5c1.7 0 3.2.8 3.9 2.1.7-1.3 2.2-2.1 3.9-2.1 2.6 0 5.1 2.2 5.1 5.4C21 14.7 12 21 12 21z"/></svg></button>
+      <button class="act act-boost" id="btnBoost" aria-label="Boost"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></button>
+    </div>
+    <p class="deck-hint">Drag the top card — or use the buttons</p>
+  </div>
+</section>
+
+<!-- ============ PRIDE MODE ============ -->
+<section class="feature feature-flip" id="pride">
+  <div class="feature-text reveal">
+    <p class="eyebrow rainbow-text">Pride Mode</p>
+    <h2 class="section-title">Every shade<br>of you</h2>
+    <p class="lead">Your pronouns, your orientation, your flags — front and center on your profile. Pride Mode lets you show up exactly as you are, so the right people can find the real you. Filter by identity, or just let it come up naturally.</p>
+    <button class="btn btn-grad signup-open">Turn on Pride Mode</button>
+  </div>
+  <div class="feature-media reveal">
+    <img src="images/pride.png" alt="Rainbow heart illustration">
+    <div class="media-badge">🏳️‍🌈 Pride Mode</div>
+  </div>
+</section>
+
+<!-- ============ WINGMATE ============ -->
+<section class="feature" id="wingmate">
+  <div class="feature-text reveal">
+    <p class="eyebrow">You + your person &nbsp;·&nbsp; Them + theirs &nbsp;·&nbsp; No big deal</p>
+    <h2 class="section-title">Party of four</h2>
+    <p class="lead">Skip the interview-style first date. With Wingmate you bring your bestie and they bring theirs — four people, one table, zero pressure. Less awkward, more fun, and chosen family is invited.</p>
+    <button class="btn btn-grad signup-open">Try Wingmate</button>
+  </div>
+  <div class="feature-media reveal">
+    <img src="images/wingmate.jpg" alt="Four queer friends laughing together on a double date">
+    <div class="media-badge">🥂 Wingmate</div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY NIGHTS ============ -->
+<section class="feature feature-flip" id="community">
+  <div class="feature-text reveal">
+    <p class="eyebrow">Community Nights</p>
+    <h2 class="section-title">Your scene,<br>IRL</h2>
+    <p class="lead">Mixers, pride nights, queer book clubs and rooftop parties — all happening near you. See who's going, RSVP in a tap, and turn your matches into a night out. Your next favorite person might already be on the guest list.</p>
+    <button class="btn btn-grad signup-open">See events near me</button>
+  </div>
+  <div class="feature-media reveal">
+    <img src="images/events.jpg" alt="LGBTQ+ community night at a rooftop bar">
+    <div class="media-badge">🎉 Community Nights</div>
+  </div>
+</section>
+
+<!-- ============ SAFETY ============ -->
+<section class="safety" id="safety">
+  <p class="safety-kicker reveal">Your safety comes first.</p>
+  <p class="safety-sub reveal">Match, chat, and meet with more confidence.</p>
+  <h2 class="section-title reveal">Our approach to safety</h2>
+  <p class="lead safety-lead reveal">Photo Verification, Video Chat, Share My Date, Traveler Alert, block, unmatch and report — all close at hand. Built to help you stay in control at every step.</p>
+
+  <div class="safety-grid">
+    <article class="safety-card reveal">
+      <div class="s-icon s-verify"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-4zm-1.2 14.5-3.8-3.8 1.4-1.4 2.4 2.4 5-5 1.4 1.4-6.4 6.4z"/></svg></div>
+      <h3>Verification</h3>
+      <p class="s-tag">Connect confidently</p>
+      <p class="s-desc">Verification tools help you feel more confident there's a real person behind the profile.</p>
+    </article>
+    <article class="safety-card reveal">
+      <div class="s-icon s-respect"><svg viewBox="0 0 24 24"><path d="M12 21S3 14.7 3 8.9C3 5.7 5.5 3.5 8.1 3.5c1.7 0 3.2.8 3.9 2.1.7-1.3 2.2-2.1 3.9-2.1 2.6 0 5.1 2.2 5.1 5.4C21 14.7 12 21 12 21z"/></svg></div>
+      <h3>Respect</h3>
+      <p class="s-tag">Chat respectfully.</p>
+      <p class="s-desc">Zero tolerance for hate or fetishization. Report tools and human review keep the vibe right.</p>
+    </article>
+    <article class="safety-card reveal">
+      <div class="s-icon s-control"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></div>
+      <h3>Control</h3>
+      <p class="s-tag">Stay in control.</p>
+      <p class="s-desc">Vibe off? Block, unmatch, or report anything that crosses the line — anytime. Incognito Mode keeps your profile visible only to people you like.</p>
+    </article>
+    <article class="safety-card reveal">
+      <div class="s-icon s-support"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-10 10v6a3 3 0 0 0 3 3h2v-8H5v-1a7 7 0 1 1 14 0v1h-2v8h2a3 3 0 0 0 3-3v-6A10 10 0 0 0 12 2z"/></svg></div>
+      <h3>Traveler Alert</h3>
+      <p class="s-tag">Know before you go.</p>
+      <p class="s-desc">Traveling somewhere less welcoming? We'll warn you and hide your profile by default where it matters.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="why" id="subscriptions">
+  <h2 class="section-title reveal">Ok but.. why Cupid?</h2>
+  <div class="why-cols">
+    <p class="reveal">Cupid was built for the whole community — gay, lesbian, bi, trans, queer, non-binary, curious, and every flavor in between. It's where you meet people you wouldn't have met otherwise: a new crush, a travel companion, your next plus-one to pride, or the slow burn that turns into something real. Whatever you're looking for — or not looking for yet — Cupid gives you the space to figure it out.</p>
+    <p class="reveal">Create a profile with your pronouns and flags, set your preferences, and start swiping. Like someone and they like you back? That's a match. From there it's yours: send a message, plan something, see what happens. With Pride Mode, Wingmate, Community Nights, Traveler Alert and more, Cupid is built for every kind of connection — casual, serious, chosen family, or somewhere in between. Available in 190 countries.</p>
+  </div>
+  <p class="why-note reveal">Download the Cupid app free on iOS and Android.</p>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="support">
+  <div class="faq-head">
+    <h2 class="section-title reveal">Any questions?<br>Everyone has <em>at least</em> one.</h2>
+    <a class="learn reveal" href="#">Visit FAQs <span>→</span></a>
+  </div>
+
+  <div class="faq-list">
+    <details class="faq-item reveal">
+      <summary>Is Cupid really for the LGBTQ+ community?<span class="faq-plus"></span></summary>
+      <p>Absolutely. Cupid is built by and for queer people. You set exactly who you want to see and who sees you — women, men, non-binary people, everyone — and your identity and pronouns are always yours to share.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>How does Cupid work?<span class="faq-plus"></span></summary>
+      <p>Create a profile, add your best photos, your pronouns and your flags. You'll see profiles one at a time — swipe right to like, left to pass. When you both like each other, it's a match and you can start chatting.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>How do pronouns and identity work on profiles?<span class="faq-plus"></span></summary>
+      <p>Choose up to three sets of pronouns and as many identity labels as feel right. They show right on your profile card, and you can update or hide them whenever you want.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>What is Traveler Alert?<span class="faq-plus"></span></summary>
+      <p>When you're in a country or region where LGBTQ+ people may be at risk, Traveler Alert lets you know and keeps your profile hidden until you choose to show it. Your safety comes before your stack.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>Is Cupid free?<span class="faq-plus"></span></summary>
+      <p>Yes — the core experience is free. Optional subscription tiers add extras like unlimited likes, Passport, Rewind, Incognito and seeing who likes you.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="download">
+  <h2 class="cta-title reveal">You've read enough.<br>Go find out.</h2>
+  <div class="cta-row reveal">
+    <button class="btn btn-white btn-lg signup-open">Download Cupid</button>
+    <div class="qr" id="giftcards" aria-label="QR code placeholder">
+      <svg viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="#111" d="M0 0h7v7H0zM22 0h7v7h-7zM0 22h7v7H0zM9 0h2v2H9zM13 0h2v2h-2zM17 0h2v2h-2zM9 4h2v2H9zM13 4h2v2h-2zM17 4h2v2h-2zM22 9h2v2h-2zM26 9h2v2h-2zM9 9h2v2H9zM13 9h2v2h-2zM17 9h2v2h-2zM2 9h2v2H2zM6 9h2v2H6zM9 13h2v2H9zM13 13h2v2h-2zM17 13h2v2h-2zM22 13h2v2h-2zM26 13h2v2h-2zM0 13h2v2H0zM4 13h2v2H4zM9 17h2v2H9zM13 17h2v2h-2zM17 17h2v2h-2zM22 17h2v2h-2zM26 17h2v2h-2zM2 17h2v2H2zM6 17h2v2H6zM9 22h2v2H9zM13 22h2v2h-2zM17 22h2v2h-2zM22 22h2v2h-2zM26 22h2v2h-2zM9 26h2v2H9zM13 26h2v2h-2zM17 26h2v2h-2zM22 26h2v2h-2zM26 26h2v2h-2zM13 9h2v2h-2zM17 9h2v2h-2zM9 5h2v2H9zM13 5h2v2h-2zM22 4h2v2h-2zM26 4h2v2h-2zM22 26h2v2h-2zM4 22h2v2H4zM0 17h2v2H0zM26 22h2v2h-2z"/><path fill="#fff" d="M1 1h5v5H1zM23 1h5v5h-5zM1 23h5v5H1z"/></svg>
+    </div>
+  </div>
+  <p class="cta-note reveal">Scan the code to get the app</p>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" id="events" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Download the app! &nbsp;·&nbsp; RSVP on Cupid! &nbsp;·&nbsp; Download the app! &nbsp;·&nbsp; RSVP on Cupid! &nbsp;·&nbsp; Download the app! &nbsp;·&nbsp; RSVP on Cupid! &nbsp;·&nbsp;</span>
+    <span>Download the app! &nbsp;·&nbsp; RSVP on Cupid! &nbsp;·&nbsp; Download the app! &nbsp;·&nbsp; RSVP on Cupid! &nbsp;·&nbsp; Download the app! &nbsp;·&nbsp; RSVP on Cupid! &nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#">
+        <svg class="flame" viewBox="0 0 32 32" aria-hidden="true"><path fill="url(#flameGrad)" d="M16 2c-1.2 4.6-5.4 7-6.8 11.4-1 3.1-.4 6.4 1.5 8.9C8.9 24 7.6 26 7.6 26c2.6-.6 4.4-1.9 5.6-3.2-.4 2.3.2 4.6 1.7 6.2h3.4c-1.3-1.7-1.8-3.8-1.3-5.9 1 1.1 2.5 1.9 4.3 2.2 0 0-1.5-2.2-1.6-3.9 2-2.3 3-5.4 2.4-8.6C21.6 8.2 18.1 5.6 16 2z"/></svg>
+        <span class="wordmark">Cupid</span>
+      </a>
+      <p class="footer-tag">Dating for the whole community.™</p>
+    </div>
+
+    <nav class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookie Policy</a>
+    </nav>
+    <nav class="footer-col">
+      <h4>Community</h4>
+      <a href="#">Community Guidelines</a><a href="#">Pride at Cupid</a><a href="#">Safety Center</a><a href="#">Community Nights</a>
+    </nav>
+    <nav class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Center</a><a href="#">Traveler Safety</a><a href="#">Contact Us</a><a href="#">Cancel Subscription</a>
+    </nav>
+    <nav class="footer-col">
+      <h4>Download</h4>
+      <a href="#">iOS App Store</a><a href="#">Google Play</a>
+      <div class="socials">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.2L4.7 21H1.5l7.5-8.6L1.2 3h6.6l4.5 5.7L17.5 3zm-1.1 16.2h1.8L7.7 4.7H5.8l10.6 14.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 1.8c-3.1 0-3.5 0-4.8.1-1.1.1-1.5.2-1.9.3-.5.2-.8.4-1.1.7-.3.3-.5.6-.7 1.1-.1.4-.3.8-.3 1.9-.1 1.3-.1 1.7-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.5.3 1.9.2.5.4.8.7 1.1.3.3.6.5 1.1.7.4.1.8.3 1.9.3 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.5-.2 1.9-.3.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.1-.4.3-.8.3-1.9.1-1.3.1-1.7.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.5-.3-1.9-.2-.5-.4-.8-.7-1.1-.3-.3-.6-.5-1.1-.7-.4-.1-.8-.3-1.9-.3-1.3-.1-1.7-.1-4.8-.1zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 8.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.4-8.4a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.2-1.5 1.5-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.7v8h3.5z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg></a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="footer-bar">
+    <div class="lang-select">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
+      <select aria-label="Language">
+        <option>English</option><option>Español</option><option>Français</option><option>Deutsch</option><option>Português</option>
+      </select>
+    </div>
+    <p class="legal">© 2026 Cupid LLC — All rights reserved. &nbsp;·&nbsp; Love is love. &nbsp;·&nbsp; A demo experience made with ♥</p>
+  </div>
+  <div class="rainbow-bar" aria-hidden="true"></div>
+</footer>
+
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal-backdrop" id="authModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Log in to Cupid">
+    <button class="modal-close" id="authClose" aria-label="Close">✕</button>
+    <div class="modal-flame">
+      <svg viewBox="0 0 32 32"><path fill="url(#flameGrad)" d="M16 2c-1.2 4.6-5.4 7-6.8 11.4-1 3.1-.4 6.4 1.5 8.9C8.9 24 7.6 26 7.6 26c2.6-.6 4.4-1.9 5.6-3.2-.4 2.3.2 4.6 1.7 6.2h3.4c-1.3-1.7-1.8-3.8-1.3-5.9 1 1.1 2.5 1.9 4.3 2.2 0 0-1.5-2.2-1.6-3.9 2-2.3 3-5.4 2.4-8.6C21.6 8.2 18.1 5.6 16 2z"/></svg>
+    </div>
+    <h2 class="modal-title" id="authTitle">Log in to Cupid</h2>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Log in</button>
+      <button class="auth-tab" data-tab="signup">Create account</button>
+    </div>
+
+    <div class="auth-social">
+      <button class="social-btn"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.7l3.8-3z"/><path fill="#EA4335" d="M12 4.7c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.6 11.6 0 0 0 12 0 12 12 0 0 0 1.8 6.1l3.8 3C6.5 6.7 9 4.7 12 4.7z"/></svg>Continue with Google</button>
+      <button class="social-btn"><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.4-1-2.4-3.4zM14.1 5.6c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.7-1.3z"/></svg>Continue with Apple</button>
+      <button class="social-btn"><svg viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/></svg>Continue with Facebook</button>
+    </div>
+
+    <div class="auth-divider"><span>or</span></div>
+
+    <form class="auth-form" id="authForm">
+      <div class="identity-block">
+        <p class="id-label">I am</p>
+        <div class="chip-group" data-group="iam">
+          <button type="button" class="chip active">Woman</button>
+          <button type="button" class="chip">Man</button>
+          <button type="button" class="chip">Non-binary</button>
+          <button type="button" class="chip">More</button>
+        </div>
+        <p class="id-label">Show me</p>
+        <div class="chip-group" data-group="show">
+          <button type="button" class="chip active">Everyone</button>
+          <button type="button" class="chip">Women</button>
+          <button type="button" class="chip">Men</button>
+          <button type="button" class="chip">Non-binary</button>
+        </div>
+      </div>
+      <div class="phone-row">
+        <select class="country-code" aria-label="Country code">
+          <option>🇺🇸 +1</option><option>🇬🇧 +44</option><option>🇮🇳 +91</option><option>🇦🇺 +61</option><option>🇩🇪 +49</option>
+        </select>
+        <input type="tel" placeholder="Phone number" required>
+      </div>
+      <button type="submit" class="btn btn-grad btn-lg btn-block">Continue</button>
+    </form>
+
+    <button class="trouble">Trouble signing in?</button>
+    <p class="auth-fine">By signing in, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>. Your identity and pronouns are yours — we never post anything without your permission.</p>
+  </div>
+</div>
+
+<!-- ============ MATCH OVERLAY ============ -->
+<div class="match-overlay" id="matchOverlay" hidden>
+  <div class="match-inner">
+    <h2 class="match-title">It's a Match!</h2>
+    <p class="match-sub" id="matchSub">You and Rae liked each other</p>
+    <div class="match-photos">
+      <div class="mp mp-you"><div class="mp-img mp-you-img"></div></div>
+      <div class="mp mp-them"><img id="matchImg" src="images/card1.jpg" alt=""></div>
+    </div>
+    <button class="btn btn-white btn-lg btn-block" id="matchMsg">Send a message</button>
+    <button class="btn btn-outline btn-lg btn-block" id="matchKeep">Keep swiping</button>
+  </div>
+</div>
+
+<!-- ============ COOKIE BANNER ============ -->
+<div class="cookie" id="cookieBanner" hidden>
+  <div class="cookie-inner">
+    <div>
+      <h4>We value your privacy.</h4>
+      <p>We and our partners use trackers to measure the audience of our website and to improve your experience. You can withdraw your consent at any time in your settings.</p>
+      <a href="#">More info on cookies and providers we use.</a>
+    </div>
+    <div class="cookie-actions">
+      <button class="btn btn-grad" id="cookieAccept">Accept</button>
+      <button class="btn btn-ghost" id="cookieClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
