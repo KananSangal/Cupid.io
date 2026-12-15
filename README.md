@@ -1,4 +1,6 @@
 # 💘 Cupid 
+<img width="1672" height="941" alt="Cupid io Gradient Heart Logo" src="https://github.com/user-attachments/assets/393c7a38-e227-4ee3-a516-fad22f992ef0" />
+
 **Cupid** is a modern, swipe-first dating web experience built for the LGBTQ+ community. It recreates the polished feel of today's leading dating apps — animated hero, drag-to-swipe cards, "It's a Match!" moments — with queer-focused features like **Pride Mode**, **Wingmate**, **Community Nights** and **Traveler Alert**.
 
 > 🌈 Love is love. Built with pride, for the whole community.
