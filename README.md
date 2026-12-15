@@ -1,5 +1,4 @@
-# 💘 Cupid — LGBTQ+ Dating App (Web)
-
+# 💘 Cupid 
 **Cupid** is a modern, swipe-first dating web experience built for the LGBTQ+ community. It recreates the polished feel of today's leading dating apps — animated hero, drag-to-swipe cards, "It's a Match!" moments — with queer-focused features like **Pride Mode**, **Wingmate**, **Community Nights** and **Traveler Alert**.
 
 > 🌈 Love is love. Built with pride, for the whole community.
