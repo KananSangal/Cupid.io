@@ -393,7 +393,7 @@
         <option>English</option><option>Español</option><option>Français</option><option>Deutsch</option><option>Português</option>
       </select>
     </div>
-    <p class="legal">© 2026 Cupid LLC — All rights reserved. &nbsp;·&nbsp; Love is love. &nbsp;·&nbsp; A demo experience made with ♥</p>
+    <p class="legal">© <span id="year">2026</span> Cupid LLC — All rights reserved. &nbsp;·&nbsp; Love is love. &nbsp;·&nbsp; A demo experience made with ♥</p>
   </div>
   <div class="rainbow-bar" aria-hidden="true"></div>
 </footer>
@@ -481,5 +481,9 @@
 </div>
 
 <script src="js/app.js"></script>
+<script>
+ const year = document.getElementById("year");
+ if (year) year.textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
