@@ -1,0 +1,96 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build staging bundle
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: ${{ vars.STAGING_SITE_URL || 'https://staging.cupid.example' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Scan for secrets
+        run: node scripts/check-secrets.mjs
+
+      - name: Test
+        run: node --test
+
+      - name: Build staging bundle
+        env:
+          APP_ENV: staging
+          PUBLIC_SITE_URL: ${{ vars.STAGING_SITE_URL }}
+          PUBLIC_API_BASE_URL: ${{ vars.STAGING_API_BASE_URL }}
+          PUBLIC_ANALYTICS_ID: ${{ vars.STAGING_ANALYTICS_ID }}
+          PUBLIC_DEBUG: ${{ vars.STAGING_DEBUG }}
+        run: node scripts/build.mjs --env staging
+
+      - name: Upload staging artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cupid-staging-${{ github.sha }}
+          path: dist
+          retention-days: 30
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to staging
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: ${{ vars.STAGING_SITE_URL || 'https://staging.cupid.example' }}
+    steps:
+      - name: Download staging artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: cupid-staging-${{ github.sha }}
+          path: dist
+
+      - name: Deploy to Cloudflare Pages (staging)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.STAGING_PAGES_PROJECT || 'cupid-staging' }} --branch=main
+
+      - name: Smoke check staging
+        if: vars.STAGING_SITE_URL != ''
+        env:
+          TARGET_URL: ${{ vars.STAGING_SITE_URL }}
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 5 --retry-delay 3 --max-time 15 "$TARGET_URL" | grep -qi "Cupid"
+
+      - name: Write deployment summary
+        run: |
+          {
+            echo "### Staging deployed"
+            echo ""
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Artifact: \`cupid-staging-${GITHUB_SHA}\`"
+            echo "- URL: ${STAGING_URL:-not configured}"
+            echo ""
+            echo "Promote this commit to production with the **Promote to Production** workflow."
+          } >> "$GITHUB_STEP_SUMMARY"
+        env:
+          STAGING_URL: ${{ vars.STAGING_SITE_URL }}

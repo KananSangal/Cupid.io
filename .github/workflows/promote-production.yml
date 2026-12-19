@@ -1,0 +1,157 @@
+name: Promote to Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      staging_run_id:
+        description: "Successful Deploy Staging run ID (empty = latest successful run on main)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: promote-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify staging deployment
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.verify.outputs.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve and verify staging run
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGING_RUN_ID: ${{ inputs.staging_run_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "${STAGING_RUN_ID}" ]; then
+            STAGING_RUN_ID=$(gh run list \
+              --repo "$GITHUB_REPOSITORY" \
+              --workflow deploy-staging.yml \
+              --branch main \
+              --status success \
+              --limit 1 \
+              --json databaseId \
+              --jq '.[0].databaseId')
+          fi
+          if [ -z "${STAGING_RUN_ID}" ] || [ "${STAGING_RUN_ID}" = "null" ]; then
+            echo "No successful Deploy Staging run found on main." >&2
+            exit 1
+          fi
+
+          RUN_JSON=$(gh run view "$STAGING_RUN_ID" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion,workflowName)
+          SHA=$(echo "$RUN_JSON" | jq -r '.headSha')
+          CONCLUSION=$(echo "$RUN_JSON" | jq -r '.conclusion')
+          WORKFLOW=$(echo "$RUN_JSON" | jq -r '.workflowName')
+
+          if [ "$CONCLUSION" != "success" ]; then
+            echo "Staging run ${STAGING_RUN_ID} did not succeed (conclusion: ${CONCLUSION})." >&2
+            exit 1
+          fi
+          if [ "$WORKFLOW" != "Deploy Staging" ]; then
+            echo "Run ${STAGING_RUN_ID} is not a Deploy Staging run (${WORKFLOW})." >&2
+            exit 1
+          fi
+
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$SHA" origin/main; then
+            echo "Commit ${SHA} is not on main and cannot be promoted." >&2
+            exit 1
+          fi
+
+          ARTIFACT="cupid-staging-${SHA}"
+          if ! gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${STAGING_RUN_ID}/artifacts" \
+            --paginate --jq '.artifacts[].name' | grep -Fxq "$ARTIFACT"; then
+            echo "Staging artifact ${ARTIFACT} not found on run ${STAGING_RUN_ID}." >&2
+            exit 1
+          fi
+
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Promotion source verified"
+            echo ""
+            echo "- Staging run: ${STAGING_RUN_ID}"
+            echo "- Commit on main: \`${SHA}\`"
+            echo "- Staging artifact: \`${ARTIFACT}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    name: Build and deploy production
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.PRODUCTION_SITE_URL || 'https://cupid.example' }}
+    steps:
+      - name: Checkout promoted commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.sha }}
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Scan for secrets
+        run: node scripts/check-secrets.mjs
+
+      - name: Test
+        run: node --test
+
+      - name: Build production bundle
+        env:
+          APP_ENV: production
+          PUBLIC_SITE_URL: ${{ vars.PRODUCTION_SITE_URL }}
+          PUBLIC_API_BASE_URL: ${{ vars.PRODUCTION_API_BASE_URL }}
+          PUBLIC_ANALYTICS_ID: ${{ vars.PRODUCTION_ANALYTICS_ID }}
+          PUBLIC_DEBUG: ${{ vars.PRODUCTION_DEBUG }}
+        run: node scripts/build.mjs --env production
+
+      - name: Upload production artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cupid-production-${{ needs.verify.outputs.sha }}
+          path: dist
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Deploy to Cloudflare Pages (production)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.PRODUCTION_PAGES_PROJECT || 'cupid-production' }} --branch=main
+
+      - name: Smoke check production
+        if: vars.PRODUCTION_SITE_URL != ''
+        env:
+          TARGET_URL: ${{ vars.PRODUCTION_SITE_URL }}
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 5 --retry-delay 3 --max-time 15 "$TARGET_URL" | grep -qi "Cupid"
+
+      - name: Write deployment summary
+        run: |
+          {
+            echo "### Production deployed"
+            echo ""
+            echo "- Commit: \`${PROMOTED_SHA}\`"
+            echo "- Artifact: \`cupid-production-${PROMOTED_SHA}\`"
+            echo "- URL: ${PRODUCTION_URL:-not configured}"
+          } >> "$GITHUB_STEP_SUMMARY"
+        env:
+          PROMOTED_SHA: ${{ needs.verify.outputs.sha }}
+          PRODUCTION_URL: ${{ vars.PRODUCTION_SITE_URL }}

@@ -1,0 +1,20 @@
+{
+  "name": "cupid",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cupid — LGBTQ+ dating web experience (static site with multi-environment builds)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs --env development",
+    "build:staging": "node scripts/build.mjs --env staging",
+    "build:production": "node scripts/build.mjs --env production",
+    "dev": "node scripts/build.mjs --env development && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

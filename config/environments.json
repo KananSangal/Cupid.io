@@ -1,0 +1,23 @@
+{
+  "development": {
+    "environment": "development",
+    "siteUrl": "http://localhost:4173",
+    "apiBaseUrl": "http://localhost:3000",
+    "analyticsId": "",
+    "debug": true
+  },
+  "staging": {
+    "environment": "staging",
+    "siteUrl": "https://staging.cupid.example",
+    "apiBaseUrl": "https://api-staging.cupid.example",
+    "analyticsId": "",
+    "debug": true
+  },
+  "production": {
+    "environment": "production",
+    "siteUrl": "https://cupid.example",
+    "apiBaseUrl": "https://api.cupid.example",
+    "analyticsId": "",
+    "debug": false
+  }
+}
