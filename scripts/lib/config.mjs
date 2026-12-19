@@ -1,0 +1,150 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+export const ENVIRONMENTS = ["development", "staging", "production"];
+
+const ENV_ALIASES = { dev: "development", prod: "production" };
+
+/**
+ * Only these PUBLIC_* variables can change the browser bundle.
+ * Secrets (deploy tokens, API credentials, etc.) are never read here and are
+ * never written into client assets.
+ */
+export const PUBLIC_ENV_VARS = {
+  PUBLIC_SITE_URL: "siteUrl",
+  PUBLIC_API_BASE_URL: "apiBaseUrl",
+  PUBLIC_ANALYTICS_ID: "analyticsId",
+  PUBLIC_DEBUG: "debug",
+};
+
+export function normalizeEnvironment(value) {
+  const raw = String(value || "development").trim().toLowerCase();
+  const env = ENV_ALIASES[raw] || raw;
+  if (!ENVIRONMENTS.includes(env)) {
+    throw new Error(
+      `Unknown environment "${value}". Expected one of: ${ENVIRONMENTS.join(", ")}.`
+    );
+  }
+  return env;
+}
+
+export function parseEnvFile(text) {
+  const values = {};
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const match = /^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/.exec(line);
+    if (!match) continue;
+    let value = match[2].trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    } else {
+      value = value.replace(/\s+#.*$/, "").trim();
+    }
+    values[match[1]] = value;
+  }
+  return values;
+}
+
+/**
+ * Local overrides only: .env.<environment> wins over .env.
+ * Process environment always wins over dotenv files.
+ */
+export function readDotEnvFiles(environment, root = ROOT) {
+  const merged = {};
+  for (const name of [".env", `.env.${environment}`]) {
+    const file = path.join(root, name);
+    if (fs.existsSync(file)) {
+      Object.assign(merged, parseEnvFile(fs.readFileSync(file, "utf8")));
+    }
+  }
+  return merged;
+}
+
+function parseBoolean(name, value) {
+  const normalized = String(value).trim().toLowerCase();
+  if (["true", "1", "yes", "on"].includes(normalized)) return true;
+  if (["false", "0", "no", "off"].includes(normalized)) return false;
+  throw new Error(`${name} must be a boolean (true/false), got "${value}".`);
+}
+
+function validateUrl(name, value, environment) {
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error(`${name} is not a valid URL: "${value}".`);
+  }
+  if (environment !== "development") {
+    if (url.protocol !== "https:") {
+      throw new Error(`${name} must use https in ${environment}: "${value}".`);
+    }
+    if (["localhost", "127.0.0.1", "0.0.0.0", "::1"].includes(url.hostname)) {
+      throw new Error(`${name} cannot point to localhost in ${environment}: "${value}".`);
+    }
+  }
+  return url.toString().replace(/\/$/, "");
+}
+
+export function resolveConfig({
+  appEnv,
+  env = process.env,
+  root = ROOT,
+  useDotEnvFiles = true,
+} = {}) {
+  const environment = normalizeEnvironment(appEnv || env.APP_ENV || "development");
+  const defaultsFile = path.join(root, "config", "environments.json");
+  const defaultsByEnvironment = JSON.parse(fs.readFileSync(defaultsFile, "utf8"));
+  const defaults = defaultsByEnvironment[environment];
+  if (!defaults) {
+    throw new Error(`No defaults found for environment "${environment}" in config/environments.json.`);
+  }
+
+  const fileValues = useDotEnvFiles ? readDotEnvFiles(environment, root) : {};
+  const config = { ...defaults, environment };
+
+  for (const [envName, key] of Object.entries(PUBLIC_ENV_VARS)) {
+    // Precedence: process env > .env files > defaults. Empty values are ignored.
+    const raw =
+      env[envName] !== undefined && env[envName] !== ""
+        ? env[envName]
+        : fileValues[envName] !== undefined && fileValues[envName] !== ""
+          ? fileValues[envName]
+          : undefined;
+    if (raw === undefined) continue;
+    config[key] = key === "debug" ? parseBoolean(envName, raw) : String(raw).trim();
+  }
+
+  config.siteUrl = validateUrl("siteUrl", config.siteUrl, environment);
+  config.apiBaseUrl = validateUrl("apiBaseUrl", config.apiBaseUrl, environment);
+
+  if (environment === "production" && config.debug) {
+    throw new Error("Production builds must have debug disabled (PUBLIC_DEBUG=false).");
+  }
+
+  return {
+    environment: config.environment,
+    siteUrl: config.siteUrl,
+    apiBaseUrl: config.apiBaseUrl,
+    analyticsId: config.analyticsId || "",
+    debug: Boolean(config.debug),
+  };
+}
+
+export function generateEnvScript(config, meta = {}) {
+  const payload = {
+    ...config,
+    version: meta.version || "0.0.0",
+    commit: meta.commit || "unknown",
+    builtAt: meta.builtAt || new Date().toISOString(),
+  };
+  return (
+    "/* AUTO-GENERATED by scripts/build.mjs. Do not edit or commit this file. */\n" +
+    `window.__CUPID_CONFIG__ = Object.freeze(${JSON.stringify(payload, null, 2)});\n`
+  );
+}

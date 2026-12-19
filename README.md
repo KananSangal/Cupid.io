@@ -59,6 +59,19 @@ or with Node:
 npx serve .
 ```
 
+## 🌍 Environments & Deployment
+
+Cupid supports `development`, `staging` and `production` builds. Non-secret defaults live in `config/environments.json`; `PUBLIC_*` environment variables override them at build time. Secrets are stored in GitHub Environment secrets and never written into client files.
+
+```bash
+npm run dev               # development build + local server
+npm run build:staging     # staging bundle in dist/
+npm run build:production  # production bundle in dist/
+npm test                  # config and secret-scanner tests
+```
+
+Merging to `main` deploys staging. Production is released by approving the **Promote to Production** workflow, which verifies the staging run, rebuilds the same commit with production config, and deploys it. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the full setup, secrets list and promotion flow.
+
 ## 📁 Project Structure
 
 ```

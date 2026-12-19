@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.tmp-*
+
+# Environment files — only the example template is committed
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store

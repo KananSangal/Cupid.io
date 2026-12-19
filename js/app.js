@@ -4,6 +4,7 @@
 
   const $ = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+  const config = (window.Cupid && window.Cupid.config) || {};
 
   /* ---------- navbar scroll state ---------- */
   const navbar = $("#navbar");
@@ -53,6 +54,13 @@
     el.style.transitionDelay = `${(i % 4) * 70}ms`;
     io.observe(el);
   });
+
+  /* ---------- environment badge (non-production only) ---------- */
+  const envBadge = $("#envBadge");
+  if (envBadge && config.environment && config.environment !== "production") {
+    envBadge.textContent = config.environment === "staging" ? "Staging" : "Development";
+    envBadge.hidden = false;
+  }
 
   /* ---------- toast helper ---------- */
   const toastEl = document.createElement("div");
