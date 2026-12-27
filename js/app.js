@@ -377,3 +377,23 @@
     });
   });
 })();
+
+// fixing the button 
+
+const upBtn = document.getElementById('up');
+
+if (upBtn) {
+  const toggleUpBtn = () => {
+    upBtn.classList.toggle('show', window.scrollY > 400);
+  };
+
+  window.addEventListener('scroll', toggleUpBtn);
+  toggleUpBtn();
+
+  upBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  });
+}
